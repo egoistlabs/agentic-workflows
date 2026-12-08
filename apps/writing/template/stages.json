@@ -1,0 +1,19 @@
+{
+  "about": "Stages in order. A checkpoint is a file that needs an \"approved: yes\" line, written only after the human approves. reads: principle files route prints at each stage. blind: stages done by a fresh subagent that sees only the listed files.",
+  "stages": ["00-brief", "01-facts", "02-spine", "03-draft", "04-read", "05-polish"],
+  "checkpoints": {
+    "02-spine": { "file": "spine.md", "approves": "Spine" },
+    "05-polish": { "file": "final.md", "approves": "Final" }
+  },
+  "reads": {
+    "00-brief": ["core", "types/<type>"],
+    "01-facts": ["core", "types/<type>"],
+    "02-spine": ["core", "types/<type>"],
+    "03-draft": ["core", "sentences", "types/<type>"],
+    "04-read": [],
+    "05-polish": ["core", "sentences", "types/<type>"]
+  },
+  "blind": {
+    "04-read": { "sees": ["00-brief/reader.md", "03-draft/draft.md"] }
+  }
+}

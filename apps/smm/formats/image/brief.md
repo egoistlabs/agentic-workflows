@@ -1,9 +1,7 @@
 ## Image brief
 
-structure: <stat-card | quote-card | before-after | screenshot-proof | one-screen-framework | meme>
-headline: <the one striking point; with the supporting line, ≤ 12 words on the image, readable on a phone>
-supporting line: <optional; at most 1>
-visual: <what the image shows: stat, quote, screenshot, before/after>
+headline: <the one striking point, readable on a phone>
+visual: <what the image shows: stat, quote, screenshot, before/after>; designed with make-image (agentic-image)
 
-**Caption** (≤ 150 words; carries the lesson):
+**Caption** (written with the write-it skill as a `post`):
 <…>

@@ -85,7 +85,12 @@ export function loadProps(dir: string) {
   const wordsPath = join(dir, timeline.words ?? "03-source/words.json");
   const words = existsSync(wordsPath) ? readJson<Word[]>(wordsPath) : [];
   const brandDir = statusField(dir, "brand");
-  const brand = brandTokens(brandDir);
+  // A video can override brand tokens for itself only (e.g. a dark ground) in 05-build/tokens.json.
+  const ownPath = join(dir, "05-build", "tokens.json");
+  const brand = {
+    ...brandTokens(brandDir),
+    ...(existsSync(ownPath) ? readJson<Record<string, string>>(ownPath) : {}),
+  };
   // Brand assets are copied to assets/brand/, so make file tokens point there. A file
   // the video lacks (a default-pack font such as fontAccentFile) is copied from the
   // project pack or the default pack; a token whose file exists nowhere is dropped.

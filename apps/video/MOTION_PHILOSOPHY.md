@@ -29,7 +29,7 @@ A count, an amount, a timeframe or a numbered structure ("3 steps", "4 mistakes"
 - **Script (02):** the hook, or the first VO sentence, contains a number. If the brief has no true number, use a counted structure.
 
 ### R3. Something new every 1.3–3 seconds
-A cut, a reframe, a new element, a diagram step, a camera move or a caption keyword. A continuous build counts. A static hold longer than 3 s counts only as the final CTA hold.
+A cut, a reframe, a new element, a diagram step, a camera move or a caption keyword. A continuous build counts. A static hold longer than 3 s counts only as the final CTA hold. The same visual whipping back in with a new transition never counts: meet R3 with a slow camera move or a highlight inside the held shot, not by re-cutting it.
 - **Storyboard (04):** every beat lists its `events` (seconds when something new appears). Talking-head: `agentic-video timeline` generates them from cuts, reframes and overlay events.
 - **QA (06):** a gap longer than the format's `maxGap` between events fails, except inside the CTA hold.
 
@@ -46,6 +46,8 @@ Captions stay clear of the platform UI safe zones.
 The last 3–5 s show a single CTA, with no new motion after it lands and nothing competing with it.
 - **QA (06):** the `cta` beat exists, ends at the video end, and is at least 3 s long.
 - **Explainer:** the action (the CTA title) holds still once it lands; a preview of the deliverable may keep moving under it, because it shows what the viewer gets.
+- **Promoted (egoistlabs/sf-reel-01-v3a, 2026-12-02):** Never build or render a full video before the human approves the storyboard: show the shot list and a stills sheet (at most a one-beat motion test), then stop.
+- **Promoted (egoistlabs/sf-reel-01-v3a, 2026-12-02):** When the human asks for a change to an approved video, keep the approved layout and change only the part they named.
 
 ## Motion rules (motion-reel, launch, showreel)
 
@@ -64,6 +66,11 @@ Dark or near-white background, one brand accent, light as glow or gradient, and 
 ### R7. Kinetic type carries meaning
 Headlines build word by word, on the VO's beat when there is VO, or on the music when there isn't. Only the word being said or landing is at full strength.
 - **Engine:** `KineticHeadline`.
+- **Promoted (egoistlabs/sf-reel-01-v3a, 2026-12-02):** Visuals act out the line or show its consequence; they never mirror the spoken words (no kinetic VO text, no VO typed into a UI, no quote card of the spoken quote). The caption carries the words.
+- **Promoted (egoistlabs/sf-reel-01-v3a, 2026-12-02):** Captions (2–4 spoken words) show on every shot, centred mid-frame, so the video works on mute; never hide them because the visual shows text.
+- **Promoted (egoistlabs/sf-reel-01-v3a, 2026-12-02):** Never box the visuals in a window or panel: shots float on the page and fill the safe area between the title and the caption, clear of the bottom UI zone.
+- **Promoted (egoistlabs/sf-reel-01-v3a, 2026-12-02):** Hold a fixed frame (hook title on top, a persistent presenter at the bottom) and change only the visual area between them, so the viewer always knows where to look.
+- **Promoted (egoistlabs/sf-reel-01-v3a, 2026-12-02):** Never boring: every shot gets its own camera angle and continuous move (3D tilt, orbit, dolly, close-up), a new shot every 2–3 s, and every transition is eased with motion blur and a sound; never a static hard swap.
 
 ## Talking-head rules
 
@@ -130,20 +137,35 @@ A bold sans plus an italic serif (`fontAccent`) for the emotional phrase in titl
 ### X7. Original, light graphics
 Diagrams and mocks are original. Invented examples are never labelled "example" or "illustrative". Keep them generic: no real company or person, and only numbers from the brief or story bank. Labels may name the item but never re-type the spoken sentence. No dark panels with accent borders, no decorative chips. Another creator's thumbnails or footage appear only when the human supplies them.
 
-### X8. Soft sound
-As T7: taps, clicks, and a whoosh only on a real camera move, under the voice.
+### X8. Sound marks the reveals
+Taps and clicks under the voice, plus the creator's reveal kit on the moments that reveal something: a `zoom` whoosh as a new real screen pushes in, a `riser` that builds over the line that sets up a reveal and cuts off on it, and a soft `hit` as it lands. Clicks mark highlights (a ring on a line). Use the kit only on reveals, never on every cut; the voice stays dominant (0.25–0.45).
+- **Tool:** `agentic-video sfx <slug>` writes `zoom`, `riser`, `hit`, `swish`, `click`, `tap`, `chime`; place them in `cues.json` `sfx` (a riser starts 1.6 s before the reveal).
+- **Source:** owner, egoistlabs/senior-review-01-v2, 2026-12-05.
+
+### X9. The title opens, then leaves
+The canvas title shows only at the start: it builds in from frame 0, holds about 3 s after its last word, then leaves, and the visuals take the whole canvas for the rest of the video. A title held on top for the whole video squeezes the visuals into the middle. The CTA end card may carry its own title.
+- **Engine:** `CanvasTitle` leaves `hold` s after its last word (default 3) or at `until`.
+- **Source:** owner, egoistlabs/senior-review-01, 2026-12-05.
+
+### X10. The head breaks out over the card
+In `split`, the top of the speaker's head rises above the footage card's top edge, cut out from the room behind it (`agentic-video matte`), and the room stays inside the rounded card. The card zooms in until the head clears the edge, even when the face sits low in the frame. A head framed fully inside the card is a failed split shot.
+- **QA (06):** "head over the card" fails for any split segment whose head top sits below the card's edge; a missing `cut-alpha.webm` fails.
+- **Source:** owner, egoistlabs/senior-review-01, 2026-12-05 (Kallaway-style head over the card).
 
 ## Rejected looks
 
 These looks read as generic and machine-made. Check every storyboard and every still against them.
 
 - A boxed hook title over a talking head.
+- A title held on top of an explainer for the whole video.
+- An explainer split card with the whole head inside it.
 - Dark panels with accent borders over bright footage (they read as heavy boxes on a white shirt).
 - Proof cards that restate what the speaker is saying.
 - Keyword-only captions that skip most of the words.
 - A decorative brand chip or badge with no job.
 - Graphics that push the speaker off screen or cover the face, mouth or mic.
 - Pitch-drop plops, thumps and stamps on every element.
+- The same visual whipping in again and again: a held shot re-cut every 1–2 s with new transitions (dizzying). A held visual changes by a slow camera move or a highlight inside it, not by re-entering.
 - Overlays that track the speaker's movement and jump around with it.
 - Website CSS tokens used as motion styling.
 

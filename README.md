@@ -10,6 +10,7 @@ Staged, agent-driven workflows that run in your own AI coding agent (Claude Code
 | agentic-video | [apps/video](apps/video/) | "make a reel about X", "edit this footage" | Reels, talking-head and explainer videos on Remotion |
 | agentic-smm | [apps/smm](apps/smm/) | "plan next month's content" | Social content planning for one Facebook Page; hands pieces to image and video |
 | agentic-research | [apps/research](apps/research/) | "run a pain study on X" | Audience-first pain-point research to decide who to build for |
+| agentic-writing | [apps/writing](apps/writing/) | "write the doc for X", "unslop this post" | Docs, posts, scripts and messages that read like a person wrote them, in any project |
 
 They work alone or together. They share one brand pack (`brand/` in your project) and one learnings file. agentic-smm takes audience words from agentic-research and has its carousels and reels made by agentic-image and agentic-video ([producer contract](docs/producer-contract.md)).
 

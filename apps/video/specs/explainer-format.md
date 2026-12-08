@@ -74,7 +74,7 @@ In `src/core/files.ts`, `Format` has the optional `split` and `faceShare` fields
 - **Components** (generic, light, brand tokens only):
   - `GridGround`: the `bg` with a faint dot grid.
   - `World`: a world-space container. It eases between camera stops `[[t, x, y, zoom], …]`, with an optional `whip` stop that adds motion blur (X4).
-  - `CanvasTitle`: sans plus italic-serif title lines, building word by word on cues. It can be re-titled per section.
+  - `CanvasTitle`: sans plus italic-serif title lines, building word by word on cues. It shows only at the start and leaves about 3 s after its last word (X9), so the visuals get the whole canvas; never hold it on top for the whole video.
   - `ContentsList`: a numbered list with the active item lit and the rest dimmed; the generic hero object. Bespoke hero objects such as a ladder or loop go in `scenes.jsx`.
   - `Tree` / `Node` / `Connector`: nodes and connectors that draw on cue times (e.g. Idea → Draft → Publish).
   - `DrawPath`: an SVG stroke drawn by progress, with glow (a road, a wave).
@@ -93,7 +93,7 @@ The speaker's head rises above the card's top edge.
 - **Card framing.** In `split` mode the card footage is positioned so that the top `popOut` fraction (default 0.2) of the head (hair top to chin) sits above the card's top edge, so the edge crosses about the eyebrows. At 0.35 it would cross the eyes. The position comes from `face.json`, smoothed.
 - **Drawing.** In `split` mode `video.jsx` draws the card (clipped to its rounded rect), then `cut-alpha.webm` with the identical transform, clipped to the band from the head top down to the card's top edge plus its radius. Only the part of the head above the edge shows from the cutout; below it, the card footage is unchanged.
 - **Captions** in `split` sit above the head: the seam line moves up when the head top would reach it, never down over the card.
-- **Fallback.** Without a detector or `cut-alpha.webm`, the card frames the head fully inside it and `qa` warns.
+- **Always on (X10).** The card zooms in until the footage still reaches the bottom edge with the head over it, so a face low in the frame still breaks out. Without a detector or `cut-alpha.webm` the card frames the head inside it, and `qa` fails.
 
 ## 5. Timeline (`agentic-video timeline`)
 

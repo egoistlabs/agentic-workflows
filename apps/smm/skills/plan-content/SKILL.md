@@ -23,6 +23,8 @@ Loop: run `agentic-smm route <slug>`, do the stage it prints, update `STATUS.md`
 - At every CHECKPOINT the router prints, show the human the file and stop. Never write `approved: yes` yourself without their approval in this conversation.
 - Record each approval in the `## Log` of `STATUS.md` with the human's own words: `- <date> <stage>: approved <file>: "<their words>"`.
 - When a stage needs a command that doesn't exist yet, its instructions say "(arrives in build step N)": do that work by hand in the stage folder. Don't build the command.
+- Write every script, slide, caption and post with the write-it skill, and plan visuals with make-video or make-image. Never cap words, beats, slides or length (`principles/craft.md`).
+- Write every script, slide, caption and post with the write-it skill, and plan visuals with make-video or make-image. Never cap words, beats, slides or length (`principles/craft.md`).
 - Never invent stories, numbers, testimonials, audience quotes or trend data. A score with no evidence is `?`.
 - `route` prints the learnings in `brand/learnings.md`. Follow them; they are what earlier plans taught.
 - Never post, schedule or upload anything without an approved batch, and never edit, delete or boost a live post. Never put the Page token or other `.env` values in plan files or logs.

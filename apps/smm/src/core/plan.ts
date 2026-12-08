@@ -66,13 +66,15 @@ export interface PlanState {
   checkpoint?: Checkpoint;
   /** The current stage's checkpoint file once it is approved. */
   approvedFile?: string;
+  /** Principle files this stage reads: [name, text]. */
+  principles: [string, string][];
   instructions: string;
 }
 
 /** Reads STATUS.md; throws if an earlier checkpoint was skipped. */
 export function planState(slug: string, cwd = process.cwd()): PlanState {
   const dir = planDir(slug, cwd);
-  const { stages, checkpoints } = loadStages();
+  const { stages, checkpoints, reads } = loadStages();
   const stage = statusField(dir, "stage");
   if (!stage) throw new Error('STATUS.md has no "stage:" line');
   const recentLog = (
@@ -105,7 +107,7 @@ export function planState(slug: string, cwd = process.cwd()): PlanState {
         `stage is ${stage} but ${earlier}/${file} is not approved; set stage: ${earlier} and get approval`,
       );
   }
-  if (stage === "done") return { ...base, instructions: "" };
+  if (stage === "done") return { ...base, principles: [], instructions: "" };
 
   const file = checkpoints[stage];
   const path = file ? join(dir, stage, file) : undefined;
@@ -118,6 +120,10 @@ export function planState(slug: string, cwd = process.cwd()): PlanState {
         ? { stage, file, exists: existsSync(path!) }
         : undefined,
     approvedFile: isApproved ? file : undefined,
+    principles: (reads?.[stage] ?? []).map((n): [string, string] => [
+      n,
+      read(join(root, "principles", `${n}.md`)),
+    ]),
     instructions: read(join(dir, stage, "INSTRUCTIONS.md")),
   };
 }

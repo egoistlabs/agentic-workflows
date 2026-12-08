@@ -29,11 +29,17 @@ agentic-smm new november --weeks 4 --per-week 7
 agentic-smm route november      # prints the stage and its instructions
 ```
 
+Pieces are planned to sell, not only to entertain. [principles/conversion.md](principles/conversion.md) holds the Story Diamond: each piece gives value the viewer can use, names their pain, opens a gap between today and what they want, and shows proof. Offer pieces need all four. `route` prints it at the stages listed under `reads` in `template/stages.json`, and the review counts conversions per piece, not only plays.
+
 Stages: `00-brief` → `01-story-bank` → `02-audience` → `03-trends` → `04-ideas` → `05-series` → `06-pieces` → `07-calendar` → `08-produce` → `09-schedule` → `10-review`. The checkpoints are in `template/stages.json`: a checkpoint file needs an `approved: yes` line before the plan moves on, and `route` refuses a plan that skipped one.
 
 Plans live in `.plans/<slug>/` in the creator's repo. They hold personal stories and income numbers: add `.plans/` to its `.gitignore`.
 
 The brand pack is `./brand/` (or `--brand <dir>`): `brand.md`, `story-bank.md` and `learnings.md`. `route` prints the learnings at every stage.
+
+Pieces are written from principles, not caps. [principles/craft.md](principles/craft.md): words come from the write-it skill and visuals from make-video or make-image, and no format sets word, beat, slide or length limits. A piece runs as long as its idea needs.
+
+Pieces are written from principles, not caps. [principles/craft.md](principles/craft.md): words come from the write-it skill and visuals from make-video or make-image, and no format sets word, beat, slide or length limits. A piece runs as long as its idea needs.
 
 ## Files it keeps
 

@@ -6,7 +6,7 @@ const { pos, flags } = parse();
 const [file, out] = pos;
 if (!file || !out)
   throw new Error(
-    "usage: transcribe <audio> <out.json> [--model base|small|medium] [--language tl|es|…] [--engine local|groq]",
+    "usage: transcribe <audio> <out.json> [--model base|small|medium] [--language tl|es|…] [--engine local|groq] [--verbatim]",
   );
 const str = (v: string | true | undefined) =>
   typeof v === "string" ? v : undefined;
@@ -18,6 +18,7 @@ const words = await transcribe(
   str(flags.model) ?? "base",
   str(flags.language),
   engine,
+  flags.verbatim === true,
 );
 writeFileSync(out, JSON.stringify(words, null, 0));
 console.log(`${words.length} words → ${out}`);

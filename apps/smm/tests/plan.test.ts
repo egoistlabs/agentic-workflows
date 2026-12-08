@@ -99,3 +99,16 @@ test("new rejects bad counts and slugs", () => {
   assert.throws(() => newPlan("bad", { weeks: 0 }, cwd), /--weeks/);
   assert.throws(() => newPlan("../x", {}, cwd), /slug/);
 });
+
+test("route prints the conversion principles only at the stages that read them", () => {
+  const dir = newPlan("diamond", {}, cwd);
+  assert.match(route("diamond"), /--- principles\/conversion\.md/);
+  writeFileSync(join(dir, "01-story-bank", "stories.md"), "approved: yes\n");
+  writeFileSync(join(dir, "03-trends", "topics.md"), "approved: yes\n");
+  setStage(dir, "04-ideas");
+  const out = route("diamond");
+  assert.match(out, /--- principles\/conversion\.md/);
+  assert.match(out, /Story Diamond/);
+  setStage(dir, "01-story-bank");
+  assert.doesNotMatch(route("diamond"), /principles\/conversion\.md/);
+});

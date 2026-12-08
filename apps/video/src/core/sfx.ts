@@ -1,5 +1,6 @@
 // Synthesised SFX, so videos need no sound pack. The soft palette (talking-head,
-// T7) keeps to taps, dry clicks, a quiet chime and a soft whoosh; the loud one is
+// T7) keeps to taps, dry clicks, a quiet chime and a soft whoosh, plus the explainer's reveal kit
+// (zoom, riser, hit); the loud one is
 // for motion formats only. 48 kHz mono, peaks normalised to -3 dBFS.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -134,6 +135,56 @@ const SOFT: Record<string, () => Float64Array> = {
       "lp",
       6000,
     ),
+  // Reveal kit (explainer, X8): a zoom whoosh into a reveal, a suspense riser that lands on it, and a soft hit.
+  // Zoom: filtered air whose band sweeps up and swells to a sharp stop, like a fast push-in.
+  zoom: () => {
+    const d = 0.55;
+    const r = noise(61);
+    let lp = 0;
+    let ph = 0;
+    return gen(d, (t) => {
+      const k = t / d;
+      const f = 400 + 5200 * k * k;
+      const a = Math.min(1, (2 * Math.PI * f) / SR);
+      lp += a * (r() - lp);
+      ph += (2 * Math.PI * (90 + 160 * k)) / SR;
+      const env = k ** 1.6 * (k > 0.93 ? (1 - k) / 0.07 : 1);
+      return 0.9 * lp * env + 0.25 * Math.sin(ph) * env;
+    });
+  },
+  // Suspense riser: 1.6 s of rising tone and air that cuts off on the reveal.
+  riser: () => {
+    const d = 1.6;
+    const r = noise(67);
+    const tone = sweep(
+      d,
+      (t) => 180 + 520 * (t / d) ** 2,
+      (t) => 0.35 * (t / d) ** 2.2,
+    );
+    const air = biquad(
+      gen(d, (t) => 0.5 * r() * (t / d) ** 3),
+      "bp",
+      2400,
+      2,
+    );
+    return fade(
+      tone.map((v, i) => v + air[i]! + 0.18 * tone[Math.floor(i / 2)]!),
+      0.05,
+      d - 0.03,
+      0.03,
+    );
+  },
+  // Soft hit on the reveal: a short low body and a bright tick, no pitch drop.
+  hit: () => {
+    const r = noise(71);
+    const x = gen(
+      0.5,
+      (t) =>
+        0.7 * Math.sin(2 * Math.PI * 70 * t) * Math.exp(-t * 9) +
+        0.35 * r() * Math.exp(-t * 55),
+    );
+    return biquad(biquad(x, "lp", 3200), "hp", 40);
+  },
   // Soft air whoosh.
   swish: () =>
     fade(

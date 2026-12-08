@@ -77,17 +77,20 @@ export function frameSplit(
   const centre = median(fs.map((f) => f.face[0] + f.face[2] / 2)) * src.width;
   const top = median(fs.map((f) => f.keep[1])) * src.height;
   const chin = median(fs.map((f) => f.face[1] + f.face[3])) * src.height;
+  // With a break-out, the source row that lands on the card's top edge.
+  const popEdge = top + split.popOut * (chin - top);
   const s = Math.max(
     cover,
     (FACE_OF_CARD * cw) / (median(fs.map((f) => f.face[3])) * src.height),
+    // Zoom in until the footage still reaches the bottom edge with the head
+    // over the card: a face low in the frame must never fall back inside it.
+    popOut ? ch / Math.max(1, src.height - popEdge) : 0,
   );
   const w = src.width * s;
   const h = src.height * s;
   const x = clamp(cx + cw / 2 - centre * s, cx + cw - w, cx);
   // The source row that lands on the card's top edge.
-  const edge = popOut
-    ? top + split.popOut * (chin - top)
-    : top - (HEADROOM * ch) / s;
+  const edge = popOut ? popEdge : top - (HEADROOM * ch) / s;
   const y = clamp(cy - edge * s, out.height - h, cy);
   const headTop = y + Math.min(...fs.map((f) => f.keep[1])) * src.height * s;
   const captions =

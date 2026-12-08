@@ -20,5 +20,32 @@
     "06-pieces": "pieces.md",
     "07-calendar": "calendar.md",
     "09-schedule": "approval.md"
+  },
+  "reads": {
+    "00-brief": [
+      "conversion",
+      "craft"
+    ],
+    "02-audience": [
+      "conversion"
+    ],
+    "04-ideas": [
+      "conversion",
+      "craft"
+    ],
+    "05-series": [
+      "conversion",
+      "craft"
+    ],
+    "06-pieces": [
+      "conversion",
+      "craft"
+    ],
+    "08-produce": [
+      "craft"
+    ],
+    "10-review": [
+      "conversion"
+    ]
   }
 }

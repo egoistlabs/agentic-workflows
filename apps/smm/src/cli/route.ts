@@ -25,6 +25,10 @@ console.log(
     ? `Learnings from ${s.learnings} (follow these unless the human says otherwise):\n${learnings}\n`
     : `Learnings: none yet (${s.learnings})\n`,
 );
+for (const [name, text] of s.principles)
+  console.log(
+    `--- principles/${name}.md (follow these at this stage) ---\n${text.trim()}\n`,
+  );
 if (s.recentLog.length) console.log(`Recent log:\n${s.recentLog.join("\n")}\n`);
 if (s.checkpoint?.exists)
   console.log(

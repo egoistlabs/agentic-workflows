@@ -228,7 +228,14 @@ export function qa(slug: string): { checks: Check[]; report: string } {
     }
   }
 
-  if (ex) explainerChecks(dir, tl, format.faceShare ?? [0, 1], add);
+  if (ex)
+    explainerChecks(
+      dir,
+      tl,
+      format.faceShare ?? [0, 1],
+      add,
+      format.split?.card[1] ?? 0,
+    );
 
   // Caption contrast: a light background behind captions with no stroke.
   const sidecar = join(dir, "06-qa", "zones.json");
@@ -318,6 +325,7 @@ function explainerChecks(
   tl: TL,
   [lo, hi]: [number, number],
   add: Add,
+  cardTop: number,
 ) {
   const layout = tl.footage?.layout;
   if (!layout?.length) {
@@ -410,8 +418,7 @@ function explainerChecks(
     add(
       "head break-out",
       true,
-      "no assets/cut-alpha.webm (run agentic-video matte, then timeline); the card frames the whole head",
-      true,
+      "no assets/cut-alpha.webm (run agentic-video matte, then timeline); the head must break out over the card",
     );
   else {
     const sidecar = join(dir, "06-qa", "zones.json");
@@ -431,6 +438,18 @@ function explainerChecks(
         ? [`${st.t}s`]
         : [];
     });
+    // The top of the head must rise above the card's edge in every split segment.
+    const edge = cardTop;
+    const inside = segs
+      .filter((sg) => sg.mode === "split" && (sg.headTop ?? edge) >= edge)
+      .map((sg) => `${sg.from.toFixed(1)}s`);
+    add(
+      "head over the card",
+      inside.length === 0,
+      inside.length
+        ? `head inside the card at ${inside.join(", ")} (rerun timeline after matte)`
+        : "the head breaks out over the card in every split segment",
+    );
     add(
       "head break-out",
       hits.length === 0,

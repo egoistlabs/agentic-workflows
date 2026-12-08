@@ -1,6 +1,6 @@
 # Agentic Workflows workspace
 
-This folder holds staged, agent-driven apps: `apps/image`, `apps/video`, `apps/smm` and `apps/research`. Each app is a CLI plus one or more agent skills (`apps/<app>/skills/<skill>/SKILL.md`). The root [README.md](README.md) describes them.
+This folder holds staged, agent-driven apps: `apps/image`, `apps/video`, `apps/smm`, `apps/research` and `apps/writing`. Each app is a CLI plus one or more agent skills (`apps/<app>/skills/<skill>/SKILL.md`). The root [README.md](README.md) describes them.
 
 ## Setting it up for a user
 
@@ -8,7 +8,7 @@ When the user asks you to set up, install or "get this working", do this and rep
 
 0. **Get the folder** if you aren't already in it: when the user gave you a link, download it (`git clone`, or the ZIP) into a permanent place such as `~/agentic-workflows`, then work from there. The apps run from this folder, so it must not be a temporary one.
 1. **Node 22 or later.** Run `node --version`. If Node is missing or older, help the user install the current LTS from https://nodejs.org (or their package manager), then continue.
-2. **Ask which apps they want** if it isn't clear: image (carousels and images), video (reels and edited footage), smm (social content planning) or research (pain-point studies). All four is fine.
+2. **Ask which apps they want** if it isn't clear: image (carousels and images), video (reels and edited footage), smm (social content planning), research (pain-point studies) or writing (docs, posts and messages with a human touch). All five is fine.
 3. **Run setup from this folder:** `npm run setup -- --agent <you>`, where `<you>` is `claude` for Claude Code or `codex` for Codex (Codex and several other agents read `~/.agents/skills`). For any other agent, pass the folder it loads personal skills from: `npm run setup -- --skills-dir <folder>`. Add `--apps image,video` to set up only some apps. The script installs and builds, puts the commands on PATH with `npm link`, links the skills, installs Chromium for the image app if none is found (`--no-browser` skips it), and checks optional tools.
 4. **Read the summary.**
    - `SKIPPED … already links to …`: an older copy of a skill is installed. Ask the user before rerunning with `--force`, which points it here.

@@ -55,9 +55,11 @@ export const World = ({ stops, children, style }) => {
 /**
  * A canvas title that builds word by word (X5): bold sans, with `*phrase*` set in
  * the accent serif. `lines`: strings; `at` + `step`, or `times` per word. `underline`
- * draws an accent stroke under the last line.
+ * draws an accent stroke under the last line. The title shows only at the start: it
+ * leaves `hold` s after its last word lands (or at `until`), so the visuals get the
+ * whole canvas for the rest of the video. Pass `until: Infinity` only for an end card.
  */
-export const CanvasTitle = ({ lines, at = 0, step = 0.12, times, size = 64, align = 'center', underline = false, style }) => {
+export const CanvasTitle = ({ lines, at = 0, step = 0.12, times, size = 64, align = 'center', underline = false, hold = 3, until, style }) => {
   const brand = useBrand();
   const { abs } = useTime();
   let n = 0;
@@ -69,8 +71,11 @@ export const CanvasTitle = ({ lines, at = 0, step = 0.12, times, size = 64, alig
   );
   const start = (i) => times?.[i] ?? at + i * step;
   const last = start(n - 1) + 0.3;
+  const out = until ?? last + hold;
+  const gone = p(abs, out, out + 0.4);
+  if (gone >= 1) return null;
   return (
-    <div style={{ textAlign: align, lineHeight: 1.05, letterSpacing: '-0.02em', ...style }}>
+    <div style={{ textAlign: align, lineHeight: 1.05, letterSpacing: '-0.02em', opacity: 1 - gone, transform: `translateY(${-gone * 40}px)`, filter: `blur(${gone * 8}px)`, ...style }}>
       {rows.map((row, r) => (
         <div key={r} style={{ position: 'relative', display: 'inline-block', margin: '0 auto' }}>
           {row.map(({ w, serif, i }) => {

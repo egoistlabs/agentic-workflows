@@ -4,7 +4,7 @@
 // Plain Node (no dependencies), so it runs before `npm install`.
 //
 //   node scripts/setup.mjs [--agent claude|codex|all] [--skills-dir <dir>]
-//                          [--apps image,video,smm,research] [--force]
+//                          [--apps image,video,smm,research,writing] [--force]
 //                          [--no-install] [--no-link] [--no-browser] [--remove] [--dry-run]
 
 import { spawnSync } from "node:child_process";

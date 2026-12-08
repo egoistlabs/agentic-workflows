@@ -117,6 +117,7 @@ async function transcribeGroq(
   key: string,
   model: string,
   language?: string,
+  verbatim = false,
 ): Promise<Word[]> {
   const tmp = mkdtempSync(join(tmpdir(), "agentic-video-"));
   try {
@@ -154,6 +155,13 @@ async function transcribeGroq(
     form.append("response_format", "verbose_json");
     form.append("timestamp_granularities[]", "word");
     if (language) form.append("language", language);
+    // Whisper writes clean sentences and drops stumbles; a disfluent prompt makes
+    // it keep repeats, restarts and fillers, which is what a cut check needs.
+    if (verbatim)
+      form.append(
+        "prompt",
+        "Umm, so so I- I was, uh, like, I mean, the the problem is, um, you know, I- I think, like, uh, yeah.",
+      );
     const res = await fetch(
       "https://api.groq.com/openai/v1/audio/transcriptions",
       {
@@ -182,6 +190,7 @@ export async function transcribe(
   model = "base",
   language?: string,
   engine?: Engine,
+  verbatim = false,
 ): Promise<Word[]> {
   const key = process.env.GROQ_API_KEY;
   if ((engine ?? (key ? "groq" : "local")) === "groq") {
@@ -195,6 +204,7 @@ export async function transcribe(
       key,
       model.startsWith("whisper-") ? model : "whisper-large-v3",
       language,
+      verbatim,
     );
   }
   const py = process.env.WHISPER_PY;

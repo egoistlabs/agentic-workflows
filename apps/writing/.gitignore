@@ -1,0 +1,5 @@
+# Writing runs stay local
+.writing/
+
+node_modules/
+dist/

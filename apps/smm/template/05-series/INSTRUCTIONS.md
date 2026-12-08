@@ -11,6 +11,7 @@ Rules:
 
 - Every piece gives the viewer a reason to follow for the next one.
 - At most 1 in 4 pieces pitches the offer. The rest end on follow, comment, save or share.
+- Every piece gives value the viewer can use. An offer piece has a diamond of 4 with real proof. When no idea in a series has proof, its payoff ends on follow or comment instead of the offer.
 - Fill the series slots and match the brief's format mix. Timely ideas stay out of series: list them under **Fast lane** with their expiry.
 
 CHECKPOINT: show the human `series.md` and stop. After approval, add `approved: yes`, log their words in STATUS.md, and set the next stage.

@@ -14,6 +14,8 @@ export interface StageMap {
   stages: string[];
   /** Stage → file that needs an "approved: yes" line before moving on. */
   checkpoints: Record<string, string>;
+  /** Stage → principle files (in principles/, without .md) route prints there. */
+  reads?: Record<string, string[]>;
 }
 
 /** The stage order and checkpoints, from template/stages.json. */
@@ -24,6 +26,13 @@ export function loadStages(): StageMap {
       throw new Error(
         `template/stages.json: checkpoint for unknown stage ${s}`,
       );
+  for (const [s, names] of Object.entries(m.reads ?? {})) {
+    if (!m.stages.includes(s))
+      throw new Error(`template/stages.json: reads for unknown stage ${s}`);
+    for (const n of names)
+      if (!existsSync(join(root, "principles", `${n}.md`)))
+        throw new Error(`template/stages.json: principles/${n}.md not found`);
+  }
   return m;
 }
 

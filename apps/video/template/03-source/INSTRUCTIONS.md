@@ -19,6 +19,7 @@ Explainer recording notes for the human: frame from the chest up with the head i
    One core line per beat; drop retakes, false starts and connective filler. `start`/`end` (source seconds) override an edge only when snapping gets it wrong.
 4. Write `cuts.md`: each beat with its quote, and every cut with its quote and reason.
 5. `agentic-video cut <slug> --preview` renders `rough-cut.mp4` (540p). Edges snap out to the real silence edges, bounded by the neighbouring cut words, and pauses over 0.25 s inside a beat are removed. Watch it yourself first.
+   Then check it for stumbles. A whole-clip transcript writes the clean sentence and hides restarts, repeats and stray "okay"s, so it is not a check. Split the rough cut's audio into short pieces (at its pauses, or 4 s windows) and transcribe each one on its own with `--verbatim`; read every piece. Do the same on the raw clip before writing `keep.json`: words lasting over 0.75 s or spans slower than 2.3 words a second hide a stumble. Cut each stumble by time (`start`/`end`), then render and check again until no piece shows one.
 6. CHECKPOINT: show the human `cuts.md` and `03-source/rough-cut.mp4`, and stop. After approval add `approved: yes` to `cuts.md`.
 7. `agentic-video cut <slug>` renders the full cut into `assets/`: `cut.mp4`, `cut-audio.wav`, `cut-last.png`, `words-cut.json`, `edl.json`, `cut-map.json`. It fails if audio and video differ by more than 0.05 s.
 

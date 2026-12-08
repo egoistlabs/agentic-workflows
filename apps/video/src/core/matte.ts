@@ -12,8 +12,8 @@ import { root, videoDir } from "./files.js";
 
 const MODEL_URL =
   "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite";
-/** Matte width in px; the card shows the head at about this scale. */
-const WIDTH = 720;
+/** Matte width in px; the card shows the head at about this scale (wider for landscape footage, which the card shows larger). */
+const matteWidth = (w: number, h: number) => (w > h ? 1280 : 720);
 
 export interface MatteResult {
   file?: string;
@@ -87,6 +87,7 @@ export async function matte(slug: string): Promise<MatteResult> {
     };
   const model = await cachedModel("selfie_segmenter.tflite", MODEL_URL);
   const { width, height, fps } = probeVideo(video);
+  const WIDTH = matteWidth(width, height);
   const h = Math.round((height * WIDTH) / width / 2) * 2;
   const file = join(dir, "assets", "cut-alpha.webm");
   const last = join(dir, "assets", "cut-alpha-last.png");

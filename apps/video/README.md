@@ -39,7 +39,7 @@ Videos live in `.videos/<slug>/` in your repo; add `.videos/` to its `.gitignore
 
 ## Brand pack
 
-The tool ships a default pack (`brand/default/`). A project overrides it with its own `brand/` folder, which `new` picks up automatically (or `--brand <dir>`). The project pack only needs the tokens it changes; the rest come from the default. With no pack, the agent first asks you for brand material, then falls back to `agentic-video brand scan` and drafts one from your repo's theme, CSS, logos, fonts and README for you to approve.
+The tool ships a default pack (`brand/default/`). A project overrides it with its own `brand/` folder, which `new` picks up automatically (or `--brand <dir>`). The project pack only needs the tokens it changes; the rest come from the default. One video can override tokens for itself only (a dark ground, say) in `.videos/<slug>/05-build/tokens.json`. With no pack, the agent first asks you for brand material, then falls back to `agentic-video brand scan` and drafts one from your repo's theme, CSS, logos, fonts and README for you to approve.
 
 ```
 brand/
@@ -65,7 +65,7 @@ Each project keeps a learnings file: `brand/learnings.md`, or `.videos/learnings
 | `agentic-video learn <slug> "<lesson>"` | Appends a lesson to the project's learnings file |
 | `agentic-video learn <slug> --promote "<lesson>"\|<n> [--group g]` | Maintainer only, on request: adds a lesson (text, or line `n` of learnings.md) to a rule group in `MOTION_PHILOSOPHY.md` |
 | `agentic-video route <slug>` | Current stage, instructions, open checkpoint |
-| `agentic-video transcribe <audio> <out.json> [--model m] [--language l] [--engine local\|groq]` | Word timings: Groq if `GROQ_API_KEY` is set, else local Whisper in Node (faster-whisper if `$WHISPER_PY` is set) |
+| `agentic-video transcribe <audio> <out.json> [--model m] [--language l] [--engine local\|groq] [--verbatim]` | Word timings: Groq if `GROQ_API_KEY` is set, else local Whisper in Node (faster-whisper if `$WHISPER_PY` is set). `--verbatim` (Groq) keeps stumbles, repeats and fillers for checking cuts |
 | `agentic-video ffmpeg <args…>` | Remotion's bundled ffmpeg (WAV/PNG/MP4 out; no `fps`/`tile`/`select` filters) |
 | `agentic-video refsheet <slug> <file\|url> [--fps 1]` | Timestamped contact sheets and scene-cut times of a reference into `01-references/<name>/` (URLs via `uvx yt-dlp`) |
 | `agentic-video silences <slug> [clip]` | Pauses in the clip (−33 dB, ≥ 0.25 s), cached in `03-source/silences.json` |
